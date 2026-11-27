@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Page Title</title>
+    <link
+      rel="stylesheet"
+      href="style.css"
+    />
+  </head>
+
+  <body>
+    <header class="top-bar">
+      <div class="nav-social">
+        <a href="https://github.com/jasontang0706">Github</a>
+        <a href="https://www.linkedin.com/in/songyang-tang/">LinkedIn</a>
+      </div>
+
+      <nav class="nav-links">
+        <a
+          href="index.html"
+          class="active"
+          aria-current="page"
+          >01 / Home</a
+        >
+        <a href="projects.html">02 / Projects</a>
+        <a href="hobbies.html">03 / Hobbies</a>
+        <a href="contact.html">04 / Contact</a>
+      </nav>
+    </header>
+    <main class="gallery-page">
+      <h1
+        style="margin-bottom: 10px"
+        class="page-heading"
+      >
+        contact me<span class="highlight">.</span>
+      </h1>
+      <p style="font-size: 22px">Have a question or want to work together? Feel free to reach out! :)</p>
+
+      <!-- The form groups all inputs together -->
+
+      <form
+        id="contact-form"
+        action="https://formspree.io/f/meaazjer"
+        method="POST"
+      >
+        <div class="name-email">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input
+              class="form-input"
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Your name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              class="form-input"
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Your email"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea
+            class="form-input"
+            id="message"
+            name="message"
+            placeholder="Your message"
+            required
+          ></textarea>
+        </div>
+
+        <div class="contact-button">
+          <button type="submit">Send Message</button>
+        </div>
+        <p
+          id="form-status"
+          role="status"
+        ></p>
+      </form>
+    </main>
+
+    <footer class="footer">
+      <img
+        src="images/Signature.svg"
+        alt="Swan signature logo"
+      />
+      <p class="created-by">Created By Songyang</p>
+    </footer>
+
+    <script src="form.js"></script>
+  </body>
+</html>
