@@ -5,8 +5,6 @@
   --text-color: #fbf6f5;
   --secondary-color: #ffbc99;
   --accent-color: #6495ed;
-  --orange: #fc7345;
-  --peach: #ffc294;
 
   --Manrope: "Manrope", sans-serif;
   --Fraunces: "Fraunces", serif;
@@ -190,7 +188,7 @@ p {
   display: block;
   font-family: var(--Fraunces);
   font-weight: 600;
-  color: var(--orange);
+  color: var(--secondary-color);
 }
 
 .hero-blurb {
@@ -202,7 +200,7 @@ p {
 }
 
 .hero-blurb s {
-  text-decoration-color: var(--peach);
+  text-decoration-color: var(--secondary-color);
   text-decoration-thickness: 3px;
 }
 
@@ -242,7 +240,7 @@ p {
   font-family: var(--Fraunces);
   font-size: 33px;
   font-style: italic;
-  color: var(--peach);
+  color: var(--secondary-color);
 }
 
 /* ---------- Sticker cluster ---------- */
@@ -408,6 +406,10 @@ p {
   gap: 40px 20px;
 }
 
+article {
+  padding: 0 0 0 0;
+}
+
 .polaroid {
   --tilt: 0deg;
   position: relative;
@@ -424,6 +426,7 @@ p {
     0 4px 8px rgba(57, 53, 89, 0.14),
     0 1px 2px #8d86a5;
   transform: rotate(var(--tilt));
+  padding: 16px 16px 20px;
 }
 
 .polaroid--wide {
@@ -431,7 +434,6 @@ p {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 16px 16px 20px;
 }
 
 /* washi tape */
@@ -479,21 +481,12 @@ p {
   padding: 16px;
 }
 
-/* Portrait-style card: photo inset 15px, caption below */
-.polaroid:not(.polaroid--wide) .photo {
-  margin: 15px 17px 0 15px;
-}
-
 .caption {
-  padding: 14px 21px 0;
-}
-
-.polaroid--wide .caption {
-  padding: 0 6px;
+  padding-top: 14px;
 }
 
 .caption-title {
-  margin: 0;
+  margin: 0px;
   font-size: 28px;
   font-weight: 400;
   line-height: normal;
