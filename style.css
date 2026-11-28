@@ -1,11 +1,12 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Manrope:wght@200..800&family=Redacted+Script:wght@300;400;700&family=Space+Grotesk:wght@300..700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Caveat&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Manrope:wght@200..800&family=Redacted+Script:wght@300;400;700&family=Space+Grotesk:wght@300..700&display=swap");
 
 :root {
   --bg-color: #393559;
   --text-color: #fbf6f5;
   --secondary-color: #ffbc99;
   --accent-color: #6495ed;
-  --scribble-color: #82b8ff;
+  --orange: #fc7345;
+  --peach: #ffc294;
 
   --Manrope: "Manrope", sans-serif;
   --Fraunces: "Fraunces", serif;
@@ -16,7 +17,6 @@
   --card-hover: linear-gradient(142deg, #e98c93 0%, var(--secondary-color) 74%, #f2d5cf 100%);
   --tag-hobby: linear-gradient(232deg, #2dc3ff, #b277ff);
   --tag-project: linear-gradient(112deg, #00ff37, #00ff90);
-  --transparent: linear-gradient(100deg, transparent, transparent);
 }
 
 /* ---------- Reset / base ---------- */
@@ -45,7 +45,7 @@ p {
   color: var(--secondary-color);
 }
 
-/* ---------- Top bar ---------- */
+/* ---------- Top bar + nav (Notebook Navbar, Concept C) ---------- */
 .top-bar {
   display: flex;
   align-items: center;
@@ -53,16 +53,6 @@ p {
   height: 140px;
   padding: 0 100px;
   position: relative;
-}
-
-.socials {
-  display: flex;
-  gap: 30px;
-}
-
-.socials img {
-  width: 48px;
-  height: 48px;
 }
 
 .theme-toggle {
@@ -77,40 +67,61 @@ p {
   cursor: pointer;
 }
 
-.navigator {
+.nav-social {
   display: flex;
   gap: 20px;
-  padding: 10px 15px;
-  border-radius: 15px;
-  background-image: linear-gradient(105deg, #ff7a51 0%, var(--secondary-color) 100%);
-  box-shadow: 8px 8px 0 var(--accent-color);
+  font-family: var(--Fraunces);
+  font-size: 24px;
 }
 
-.navigator a {
-  color: white;
+.nav-links {
+  display: flex;
+  gap: 30px;
+  font-family: var(--Fraunces);
+  font-size: 20px;
+}
+
+.nav-social a,
+.nav-links a {
+  color: var(--text-color);
   text-decoration: none;
-  font-size: 22px;
-  padding: 3px 10px;
-  border-radius: 10px;
 }
 
-.navigator a:hover {
-  opacity: 75%;
+.nav-social a:hover,
+.nav-links a:hover {
+  color: var(--secondary-color);
 }
 
-.navigator a.active {
-  background-color: rgba(255, 255, 255, 0.2);
+.nav-links a.active {
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+@media (max-width: 700px) {
+  .top-bar {
+    height: auto;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px 20px;
+  }
+
+  .nav-social {
+    font-size: 20px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 20px;
+    font-size: 18px;
+  }
 }
 
 /* ---------- Hero ---------- */
-
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 120px 100px;
   display: flex;
-  --hero-orange: #fc7345;
-  --hero-peach: #ffc294;
   justify-content: center;
   align-items: flex-start;
   gap: 10px;
@@ -118,95 +129,27 @@ p {
   min-height: 651px;
 }
 
+/* Top and bottom fades sit above the watermark but below the text and stickers */
 .hero::before,
 .hero::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  height: 110px;
   z-index: 1;
   pointer-events: none;
 }
 
 .hero::before {
   top: 0;
+  height: 129px;
   background: linear-gradient(to bottom, var(--bg-color), transparent);
 }
 
 .hero::after {
   bottom: 0;
+  height: 182px;
   background: linear-gradient(to top, var(--bg-color), transparent);
-}
-
-.hero-text {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 15px;
-  text-align: center;
-}
-
-.scribble {
-  font-family: var(--Redacted);
-  font-size: 64px;
-  color: var(--scribble-color);
-
-  overflow: hidden;
-  white-space: nowrap;
-  width: 0;
-  max-width: 100%;
-
-  animation: scribbleWrite 3s steps(18) forwards;
-}
-
-@keyframes scribbleWrite {
-  from {
-    width: 0;
-  }
-
-  to {
-    width: 18ch;
-  }
-}
-
-.typing-cursor {
-  display: inline-block;
-  color: var(--secondary-color);
-  font-weight: 300;
-  animation:
-    blink 0.7s step-end 14,
-    hideCursor 0s 2s forwards;
-}
-
-#subtitle-cursor {
-  display: inline-block;
-  color: var(--secondary-color);
-  font-weight: 300;
-  animation: blink 0.7s step-end infinite;
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-@keyframes hideCursor {
-  to {
-    visibility: hidden;
-  }
-}
-
-.hero h1 {
-  font-size: 96px;
-  font-weight: 500;
-}
-
-#hero-subtitle {
-  font-size: 28px;
 }
 
 .bg-watermark {
@@ -215,46 +158,208 @@ p {
   left: 50%;
   width: 1560px;
   transform: translate(-50%, -50%) rotate(-20deg);
-  opacity: 0.08;
+  opacity: 0.05;
   text-align: center;
   font-family: var(--Fraunces);
-  font-size: 53px;
+  font-size: 48px;
   letter-spacing: 2.4px;
   line-height: 0.9;
   pointer-events: none;
-  font-size: 48px;
-  opacity: 0.05;
-  line-height: 0.9;
 }
 
-/* ---------- Pill button ---------- */
-.hero-button {
-  display: inline-block;
-  padding: 15px 35px;
-  border-radius: 999px;
-  color: white;
-  font-family: var(--Fraunces);
-  font-size: 20px;
-  text-decoration: none;
+/* ---------- Text column ---------- */
+.hero-copy {
   position: relative;
-  background: transparent;
-  isolation: isolate;
-  border: solid var(--secondary-color);
+  z-index: 2;
+  flex-shrink: 0;
+  width: 655px;
+  padding-top: 75px;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
 }
 
-.hero-button::before {
-  content: "";
+.hero-copy h1 {
+  font-family: var(--Manrope);
+  font-size: 96px;
+  font-weight: 500;
+  line-height: normal;
+}
+
+.hero-name {
+  display: block;
+  font-family: var(--Fraunces);
+  font-weight: 600;
+  color: var(--orange);
+}
+
+.hero-blurb {
+  font-family: var(--Fraunces);
+  font-size: 33px;
+  font-weight: 400;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.hero-blurb s {
+  text-decoration-color: var(--peach);
+  text-decoration-thickness: 3px;
+}
+
+/* Handwritten annotations: positioned by their centre, then rotated */
+.hero-welcome,
+.hero-squiggle,
+.hero-more {
   position: absolute;
-  inset: -2px;
-  border-radius: inherit;
-  background: var(--card-hover);
-  z-index: -1;
-  opacity: 1;
-  transition: opacity 0.2s ease;
+  margin: 0;
+  white-space: nowrap;
+  line-height: normal;
+  transform: translate(-50%, -50%) rotate(-10deg);
 }
 
-.hero-button:hover::before {
-  opacity: 0;
+.hero-welcome {
+  left: 235px;
+  top: 15px;
+  font-family: var(--Fraunces);
+  font-size: 44px;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--accent-color);
+}
+
+.hero-squiggle {
+  left: 183px;
+  top: -31px;
+  font-family: var(--Redacted);
+  font-size: 80px;
+  color: var(--accent-color);
+  pointer-events: none;
+}
+
+.hero-more {
+  left: 422px;
+  top: 438px;
+  font-family: var(--Fraunces);
+  font-size: 33px;
+  font-style: italic;
+  color: var(--peach);
+}
+
+/* ---------- Sticker cluster ---------- */
+.hero-stickers {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  width: 577px;
+  height: 504px;
+  margin-top: -30px;
+}
+
+.hero-stickers img {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+
+/* Portrait: photo, then its hand-cut outline on top */
+.portrait {
+  left: 43px;
+  top: 0;
+  width: 470px;
+  height: 470px;
+}
+
+.portrait-outline {
+  left: 86px;
+  top: 54px;
+  width: 407px;
+  height: 429px;
+}
+
+/* Laptop: photo, then outline on top */
+.laptop {
+  left: 239px;
+  top: 254px;
+  width: 338px;
+  height: 232px;
+}
+
+.laptop-outline {
+  left: 261.7px;
+  top: 261.9px;
+  width: 283px;
+  height: 220px;
+}
+
+/* Racket: outline sits BEHIND the photo (opposite of the other two) */
+.racket-outline {
+  left: 38.5px;
+  top: 156.4px;
+  width: 222px;
+  height: 322px;
+}
+
+.racket {
+  left: 5.5px;
+  top: 138.4px;
+  width: 304.5px;
+  height: 364.5px;
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1250px) {
+  .hero {
+    flex-direction: column;
+    align-items: center;
+    gap: 60px;
+    padding: 100px 40px 140px;
+  }
+
+  .hero-stickers {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero {
+    padding: 80px 16px 120px;
+  }
+
+  .hero-copy {
+    width: 100%;
+    max-width: 655px;
+  }
+
+  .hero-copy h1 {
+    font-size: 56px;
+  }
+
+  .hero-blurb {
+    font-size: 22px;
+    white-space: normal;
+  }
+
+  .hero-welcome {
+    left: 50%;
+    font-size: 30px;
+  }
+
+  .hero-squiggle {
+    left: 40%;
+    font-size: 56px;
+  }
+
+  .hero-more {
+    left: 70%;
+    top: 300px;
+    font-size: 22px;
+  }
+
+  .hero-stickers {
+    transform: scale(0.6);
+    transform-origin: top center;
+    margin-bottom: -200px;
+  }
 }
 
 /* ---------- About ---------- */
@@ -293,6 +398,185 @@ p {
   color: var(--text-color);
 }
 
+/* ---------- Polaroid board ---------- */
+.board {
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: 20px 40px 80px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 20px;
+}
+
+.polaroid {
+  --tilt: 0deg;
+  position: relative;
+  display: block;
+  height: 420px;
+  color: var(--bg-color);
+  text-decoration: none;
+  font-family: var(--Manrope);
+  background: var(--text-color);
+  border: 1px solid rgba(57, 53, 89, 0.08);
+  border-radius: 2px;
+  box-shadow:
+    0 18px 28px rgba(255, 194, 148, 0.14),
+    0 4px 8px rgba(57, 53, 89, 0.14),
+    0 1px 2px #8d86a5;
+  transform: rotate(var(--tilt));
+}
+
+.polaroid--wide {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 16px 20px;
+}
+
+/* washi tape */
+.polaroid::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 84px;
+  height: 24px;
+  background: rgba(255, 194, 148, 0.7);
+  border-radius: 1px;
+  box-shadow: 0 1px 2px rgba(57, 53, 89, 0.14);
+  transform: translateX(-50%) rotate(3deg);
+}
+
+.polaroid--wide::before {
+  top: -12px;
+}
+
+.photo {
+  position: relative;
+  height: 264px;
+  overflow: hidden;
+  background: #ffe3d1;
+}
+
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 1px 6px rgba(57, 53, 89, 0.22);
+  pointer-events: none;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo img.contain {
+  object-fit: contain;
+  padding: 16px;
+}
+
+/* Portrait-style card: photo inset 15px, caption below */
+.polaroid:not(.polaroid--wide) .photo {
+  margin: 15px 17px 0 15px;
+}
+
+.caption {
+  padding: 14px 21px 0;
+}
+
+.polaroid--wide .caption {
+  padding: 0 6px;
+}
+
+.caption-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.caption-note {
+  margin: 0;
+  padding-top: 4px;
+  font-family: "Caveat", cursive;
+  font-size: 24px;
+  line-height: normal;
+  color: #5a527c;
+  transform: rotate(1.5deg);
+  transform-origin: left center;
+}
+
+.print-category,
+.print-date {
+  margin: 0;
+  font-weight: 700;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.print-category {
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  color: #8d86a5;
+}
+
+.print-date {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: rgba(232, 120, 77, 0.9);
+}
+
+/* Footer line of the portrait card is pinned to the bottom */
+.polaroid:not(.polaroid--wide) .print-category {
+  position: absolute;
+  left: 21px;
+  bottom: 17px;
+}
+
+.polaroid:not(.polaroid--wide) .print-date {
+  position: absolute;
+  right: 22px;
+  bottom: 16px;
+}
+
+.polaroid-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 6px;
+}
+
+@media (max-width: 1100px) {
+  .board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding: 20px 20px 60px;
+  }
+
+  .polaroid {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .polaroid--wide {
+    grid-column: span 1;
+    max-width: 100%;
+  }
+}
+
+/* ---------- Legacy circle cards ----------
+   Still used by projects.html and hobbies.html. Delete the sections below
+   (Showcase grid, Card, Projects / Hobbies pages) once those pages use the
+   polaroid board instead. */
 /* ---------- Showcase grid ---------- */
 .showcase {
   display: grid;
@@ -593,429 +877,4 @@ p {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-
-/* Fades sit above the watermark but below the text and stickers */
-.hero::before {
-  height: 129px;
-}
-
-.hero::after {
-  height: 182px;
-}
-
-/* ---------- Text column ---------- */
-.hero-copy {
-  position: relative;
-  z-index: 2;
-  flex-shrink: 0;
-  width: 655px;
-  padding-top: 75px;
-  display: flex;
-  flex-direction: column;
-  gap: 50px;
-}
-
-.hero-copy h1 {
-  font-family: var(--Manrope);
-  font-size: 96px;
-  font-weight: 500;
-  line-height: normal;
-}
-
-.hero-name {
-  display: block;
-  font-family: var(--Fraunces);
-  font-weight: 600;
-  color: var(--secondary-color);
-}
-
-.hero-blurb {
-  font-family: var(--Fraunces);
-  font-size: 33px;
-  font-weight: 400;
-  line-height: normal;
-  white-space: nowrap;
-}
-
-.hero-blurb s {
-  text-decoration-color: var(--hero-peach);
-  text-decoration-thickness: 3px;
-}
-
-/* Handwritten annotations: positioned by their centre, then rotated */
-.hero-welcome,
-.hero-squiggle,
-.hero-more {
-  position: absolute;
-  margin: 0;
-  white-space: nowrap;
-  line-height: normal;
-  transform: translate(-50%, -50%) rotate(-10deg);
-}
-
-.hero-welcome {
-  left: 235px;
-  top: 15px;
-  font-family: var(--Fraunces);
-  font-size: 44px;
-  font-weight: 600;
-  font-style: italic;
-  color: var(--accent-color);
-}
-
-.hero-squiggle {
-  left: 183px;
-  top: -31px;
-  font-family: var(--Redacted);
-  font-size: 80px;
-  color: var(--accent-color);
-  pointer-events: none;
-}
-
-.hero-more {
-  left: 422px;
-  top: 438px;
-  font-family: var(--Fraunces);
-  font-size: 33px;
-  font-style: italic;
-  color: var(--hero-peach);
-}
-
-/* ---------- Sticker cluster ---------- */
-.hero-stickers {
-  position: relative;
-  z-index: 2;
-  flex-shrink: 0;
-  width: 577px;
-  height: 504px;
-  margin-top: -30px;
-}
-
-.hero-stickers img {
-  position: absolute;
-  display: block;
-  max-width: none;
-}
-
-/* Portrait: photo, then its hand-cut outline on top */
-.portrait {
-  left: 43px;
-  top: 0;
-  width: 470px;
-  height: 470px;
-}
-
-.portrait-outline {
-  left: 86px;
-  top: 54px;
-  width: 407px;
-  height: 429px;
-}
-
-/* Laptop: photo, then outline on top */
-.laptop {
-  left: 239px;
-  top: 254px;
-  width: 338px;
-  height: 232px;
-}
-
-.laptop-outline {
-  left: 261.7px;
-  top: 261.9px;
-  width: 283px;
-  height: 220px;
-}
-
-/* Racket: outline sits BEHIND the photo (opposite of the other two) */
-.racket-outline {
-  left: 38.5px;
-  top: 156.4px;
-  width: 222px;
-  height: 322px;
-}
-
-.racket {
-  left: 5.5px;
-  top: 138.4px;
-  width: 304.5px;
-  height: 364.5px;
-}
-
-/* ---------- Smaller screens ---------- */
-@media (max-width: 1250px) {
-  .hero {
-    flex-direction: column;
-    align-items: center;
-    gap: 60px;
-    padding: 100px 40px 140px;
-  }
-
-  .hero-stickers {
-    margin-top: 0;
-  }
-}
-
-@media (max-width: 700px) {
-  .hero {
-    padding: 80px 16px 120px;
-  }
-
-  .hero-copy {
-    width: 100%;
-    max-width: 655px;
-  }
-
-  .hero-copy h1 {
-    font-size: 56px;
-  }
-
-  .hero-blurb {
-    font-size: 22px;
-    white-space: normal;
-  }
-
-  .hero-welcome {
-    left: 50%;
-    font-size: 30px;
-  }
-
-  .hero-squiggle {
-    left: 40%;
-    font-size: 56px;
-  }
-
-  .hero-more {
-    left: 70%;
-    top: 300px;
-    font-size: 22px;
-  }
-
-  .hero-stickers {
-    transform: scale(0.6);
-    transform-origin: top center;
-    margin-bottom: -200px;
-  }
-}
-
-/* ---------- Nav (Notebook Navbar, Concept C) ---------- */
-.nav-social {
-  display: flex;
-  gap: 20px;
-  font-family: var(--Fraunces);
-  font-size: 24px;
-}
-
-.nav-links {
-  display: flex;
-  gap: 30px;
-  font-family: var(--Fraunces);
-  font-size: 20px;
-}
-
-.nav-social a,
-.nav-links a {
-  color: var(--text-color);
-  text-decoration: none;
-}
-
-.nav-social a:hover,
-.nav-links a:hover {
-  color: var(--secondary-color);
-}
-
-.nav-links a.active {
-  font-weight: 700;
-  color: var(--secondary-color);
-}
-
-/* ---------- Polaroid board ---------- */
-.board {
-  max-width: 1420px;
-  margin: 0 auto;
-  padding: 20px 40px 80px;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 40px 20px;
-}
-
-.polaroid {
-  --tilt: 0deg;
-  position: relative;
-  display: block;
-  height: 420px;
-  color: #393559;
-  text-decoration: none;
-  font-family: var(--Manrope);
-  background: var(--text-color);
-  border: 1px solid rgba(57, 53, 89, 0.08);
-  border-radius: 2px;
-  box-shadow:
-    0 18px 28px rgba(255, 194, 148, 0.14),
-    0 4px 8px rgba(57, 53, 89, 0.14),
-    0 1px 2px #8d86a5;
-  transform: rotate(var(--tilt));
-}
-
-.polaroid--wide {
-  grid-column: span 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 16px 16px 20px;
-}
-
-/* washi tape */
-.polaroid::before {
-  content: "";
-  position: absolute;
-  top: -7px;
-  left: 50%;
-  width: 84px;
-  height: 24px;
-  background: rgba(255, 194, 148, 0.7);
-  border-radius: 1px;
-  box-shadow: 0 1px 2px rgba(57, 53, 89, 0.14);
-  transform: translateX(-50%) rotate(3deg);
-}
-
-.polaroid--wide::before {
-  top: -12px;
-}
-
-.photo {
-  position: relative;
-  height: 264px;
-  overflow: hidden;
-  background: #ffe3d1;
-}
-
-.photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  box-shadow: inset 0 1px 6px rgba(57, 53, 89, 0.22);
-  pointer-events: none;
-}
-
-.photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.photo img.contain {
-  object-fit: contain;
-  padding: 16px;
-}
-
-/* Portrait-style card: photo inset 15px, caption below */
-.polaroid:not(.polaroid--wide) .photo {
-  margin: 15px 17px 0 15px;
-}
-
-.caption {
-  padding: 14px 21px 0;
-}
-
-.polaroid--wide .caption {
-  padding: 0 6px;
-}
-
-.caption-title {
-  margin: 0;
-  font-size: 28px;
-  font-weight: 400;
-  line-height: normal;
-}
-
-.caption-note {
-  margin: 0;
-  padding-top: 4px;
-  font-family: "Caveat", cursive;
-  font-size: 24px;
-  line-height: normal;
-  color: #5a527c;
-  transform: rotate(1.5deg);
-  transform-origin: left center;
-}
-
-.print-category,
-.print-date {
-  margin: 0;
-  font-weight: 700;
-  line-height: normal;
-  white-space: nowrap;
-  font-size: 11px;
-  letter-spacing: 1px;
-  color: rgba(232, 120, 77, 0.9);
-}
-
-.print-category {
-  font-size: 10px;
-  letter-spacing: 0.8px;
-  color: #8d86a5;
-}
-
-/* Footer line of the portrait card is pinned to the bottom */
-.polaroid:not(.polaroid--wide) .print-category {
-  position: absolute;
-  left: 21px;
-  bottom: 17px;
-}
-
-.polaroid:not(.polaroid--wide) .print-date {
-  position: absolute;
-  right: 22px;
-  bottom: 16px;
-}
-
-.polaroid-footer {
-  display: flex;
-  justify-content: space-between;
-  padding: 0 6px;
-}
-
-@media (max-width: 1100px) {
-  .board {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 700px) {
-  .top-bar {
-    height: auto;
-    flex-direction: column;
-    gap: 16px;
-    padding: 24px 20px;
-  }
-
-  .nav-social {
-    font-size: 20px;
-  }
-
-  .nav-links {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px 20px;
-    font-size: 18px;
-  }
-
-  .board {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    padding: 20px 20px 60px;
-  }
-
-  .polaroid {
-    width: 100%;
-    max-width: 320px;
-  }
-
-  .polaroid--wide {
-    grid-column: span 1;
-    max-width: 100%;
-  }
 }
