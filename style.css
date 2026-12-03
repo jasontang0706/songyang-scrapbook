@@ -566,41 +566,6 @@ article {
   }
 }
 
-/* ---------- Legacy circle cards ----------
-   Still used by projects.html and hobbies.html. Delete the sections below
-   (Showcase grid, Card, Projects / Hobbies pages) once those pages use the
-   polaroid board instead. */
-/* ---------- Showcase grid ---------- */
-.showcase {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 30px;
-  padding: 40px;
-}
-
-/* ---------- Card ---------- */
-.card {
-  height: 420px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 20px;
-  border: 2px solid var(--bg-color);
-  border-radius: 28px;
-  background-image: var(--card-bg);
-  box-shadow: 0 0 15px 0 var(--secondary-color);
-  overflow: hidden;
-  position: relative;
-  transition:
-    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* WIDER VERSION */
-.card-wide {
-  grid-column: span 2;
-}
-
 /* Hover gradient lives on a pseudo-element so it can fade with opacity */
 .card::before {
   content: "";
@@ -626,59 +591,6 @@ article {
   z-index: 1;
 }
 
-.card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.tag {
-  padding: 6px 12px;
-  border: 1.5px solid var(--bg-color);
-  border-radius: 999px;
-  font-family: var(--Grotesk);
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--bg-color);
-  white-space: nowrap;
-}
-
-.tag-hobby {
-  background-image: var(--tag-hobby);
-}
-
-.tag-project {
-  background-image: var(--tag-project);
-}
-
-.arrow {
-  font-size: 24px;
-  color: var(--bg-color);
-}
-
-.card-image {
-  width: 100%;
-  flex: 1;
-  min-height: 0;
-  object-fit: cover;
-  border-radius: 15px;
-}
-
-.card-image--empty {
-  background-image: linear-gradient(149deg, rgba(100, 149, 237, 0.275), rgba(255, 188, 153, 0.275));
-}
-
-.card-description h3 {
-  font-size: 30px;
-  font-weight: 700;
-  color: var(--bg-color);
-}
-
-.card-description p {
-  font-size: 18px;
-  color: var(--bg-color);
-}
-
 /* ---------- Projects / Hobbies pages ---------- */
 
 .gallery-page {
@@ -690,21 +602,6 @@ article {
   font-size: 64px;
   font-weight: 500;
   margin-bottom: 40px;
-}
-
-.page-showcase {
-  padding: 0;
-  gap: 50px 40px;
-}
-
-.page-showcase .card {
-  min-width: 0;
-}
-
-.page-showcase .arrow img {
-  width: 24px;
-  height: 24px;
-  display: block;
 }
 
 /* ---------- Contact Page --------- */
