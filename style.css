@@ -768,3 +768,34 @@ article {
   background-clip: text;
   color: transparent;
 }
+
+/* delete */
+.nav-social a,
+.nav-links a {
+  position: relative; /* so the svg can be positioned against the link */
+}
+
+.nav-social a svg,
+.nav-links a svg {
+  position: absolute;
+  left: -14px;
+  top: -8px;
+  width: calc(100% + 28px); /* a bit bigger than the text */
+  height: calc(100% + 16px);
+  pointer-events: none; /* never blocks clicks */
+  overflow: visible;
+}
+
+.marker-circle {
+  fill: none;
+  stroke: var(--secondary-color);
+  stroke-width: 2.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1; /* hidden */
+  transition: stroke-dashoffset 0.5s ease-out;
+}
+
+.nav-social a:hover .marker-circle,
+.nav-links a:hover .marker-circle {
+  stroke-dashoffset: 0; /* drawn */
+}
