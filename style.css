@@ -43,7 +43,7 @@ p {
   color: var(--secondary-color);
 }
 
-/* ---------- Top bar + nav (Notebook Navbar, Concept C) ---------- */
+/* ---------- Top bar + nav ---------- */
 .top-bar {
   display: flex;
   align-items: center;
@@ -83,6 +83,7 @@ p {
 .nav-links a {
   color: var(--text-color);
   text-decoration: none;
+  position: relative;
 }
 
 .nav-social a:hover,
@@ -113,6 +114,18 @@ p {
     gap: 8px 20px;
     font-size: 18px;
   }
+}
+
+.nav-social a svg,
+.nav-links a svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 125%;
+  height: 150%;
+  overflow: visible;
+  pointer-events: none;
 }
 
 /* ---------- Hero ---------- */
@@ -778,8 +791,9 @@ article {
   stroke: var(--secondary-color);
   stroke-width: 2.5;
   stroke-dasharray: 1;
-  stroke-dashoffset: 1; /* hidden */
+  stroke-dashoffset: 1;
   transition: stroke-dashoffset 0.5s ease-out;
+  vector-effect: non-scaling-stroke;
 }
 
 .nav-social a:hover .marker-circle,
