@@ -25,6 +25,7 @@ body {
   color: var(--text-color);
   font-family: var(--Manrope);
   overflow-x: hidden;
+  cursor: none;
 }
 
 .cursor-img {
