@@ -128,7 +128,10 @@ function setUpParallax() {
 // ==========================================
 
 const SPOTIFY_CLIENT_ID = 'f9bee176a8fd418b98f2c9ecdce55829';
-const SPOTIFY_REDIRECT_URI = 'https://songyangdev.com/';
+const SPOTIFY_REDIRECT_URI =
+  window.location.hostname === '127.0.0.1'
+    ? 'http://127.0.0.1:5500/'
+    : 'https://songyangdev.com/';
 
 const SPOTIFY_SCOPES = ['user-read-recently-played'];
 
