@@ -53,18 +53,6 @@ p {
   position: relative;
 }
 
-.theme-toggle {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 64px;
-  height: 36px;
-  border: none;
-  border-radius: 999px;
-  background-color: var(--secondary-color);
-  cursor: pointer;
-}
-
 .nav-social {
   display: flex;
   gap: 20px;
@@ -196,12 +184,32 @@ p {
   font-weight: 500;
   line-height: normal;
 }
-
 .hero-name {
   display: block;
+  width: fit-content;
+  position: relative;
   font-family: var(--Fraunces);
   font-weight: 600;
   color: var(--secondary-color);
+  transition: color 0.3s ease;
+}
+
+.hero-name::after {
+  content: attr(data-hover);
+  position: absolute;
+  inset: 0;
+  text-align: left;
+  color: var(--secondary-color);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.hero-name:hover {
+  color: transparent;
+}
+
+.hero-name:hover::after {
+  opacity: 1;
 }
 
 .hero-blurb {
