@@ -142,7 +142,7 @@
             <span
               class="hero-name"
               data-hover="唐宋扬"
-              >Songyang Tang</span
+              >songyang tang</span
             >
           </h1>
 
@@ -198,6 +198,56 @@
               style="rotate: -80deg"
             />
           </div>
+        </div>
+      </section>
+
+      <!-- Paste in index.html right after </section> of the .hero (before <section class="board">) -->
+      <section
+        class="currently"
+        aria-labelledby="currently-heading"
+      >
+        <div class="currently-page reveal">
+          <h2 id="currently-heading">currently<span class="highlight">...</span></h2>
+
+          <ul class="currently-list">
+            <li>
+              <span class="currently-label np-label">last played</span>
+              <!-- script.js fills this in from Last.fm; the text below is the fallback -->
+              <a
+                class="now-playing"
+                href="https://www.last.fm/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span
+                  class="np-record"
+                  aria-hidden="true"
+                ></span>
+                <span class="np-text">
+                  <span class="np-title">Typical of Me</span>
+                  <span class="np-artist">Laufey</span>
+                </span>
+              </a>
+            </li>
+
+            <!-- Edit these whenever life changes -->
+            <li>
+              <span class="currently-label">building</span>
+              <span class="currently-value">this website and Latergarden</span>
+            </li>
+            <li>
+              <span class="currently-label">learning</span>
+              <span class="currently-value">SQL</span>
+            </li>
+            <li>
+              <span class="currently-label">studying</span>
+              <span class="currently-value">CS at Waterloo and BBA at Laurier</span>
+            </li>
+            <li>
+              <span class="currently-label">playing</span>
+              <span class="currently-value">badminton, as often as possible</span>
+            </li>
+          </ul>
         </div>
       </section>
 
