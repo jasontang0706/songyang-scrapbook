@@ -8,87 +8,31 @@ document.querySelectorAll('.nav-social a, .nav-links a').forEach((link) => {
   );
 });
 
-const typingNormal = document.getElementById('typing-normal');
-const typingHighlight = document.getElementById('typing-highlight');
+const dot = document.querySelector('.cursor-img');
+window.addEventListener('mousemove', (e) => {
+  dot.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+});
 
-const subtitle = document.getElementById('typing-subtitle');
-const cursor = document.getElementById('subtitle-cursor');
-
-if (subtitle) {
-  let text = 'building fun projects and always learning.';
-
-  let index = 0;
-
-  function typeTextNormal() {
-    if (index >= text.length) {
-      cursor.hidden = true;
-      return;
-    }
-    cursor.hidden = false;
-    subtitle.textContent += text[index];
-    index++;
-    setTimeout(typeTextNormal, 75);
-  }
-}
-
-if (typingNormal && typingHighlight) {
-  const normalText = 'hi! i’m ';
-  const highlightText = 'Songyang';
-
-  const fullText = normalText + highlightText;
-
-  let index = 0;
-
-  function typeTextHighlighted() {
-    if (index < fullText.length) {
-      if (index < normalText.length) {
-        typingNormal.textContent += fullText[index];
-      } else {
-        typingHighlight.textContent += fullText[index];
-      }
-
-      index++;
-      setTimeout(typeTextHighlighted, 110);
-      if (index === fullText.length) {
-        typeTextNormal();
-      }
-    }
-  }
-
-  setTimeout(typeTextHighlighted, 0);
-}
-
-// =========================================================
-// MOTION: scroll reveals + parallax
-// The little inline script in each page's <head> adds
-// .motion-ready to <html> unless the visitor prefers reduced
-// motion. No class = no motion, and nothing gets hidden.
-// =========================================================
 if (document.documentElement.classList.contains('motion-ready')) {
   setUpReveals();
   setUpParallax();
 }
 
-// ---------- Scroll reveal ----------
-// Anything with class="reveal" drops in when it scrolls into view.
 function setUpReveals() {
   const items = document.querySelectorAll('.reveal');
 
-  // IntersectionObserver tells us when watched elements enter the
-  // viewport, so we never have to check positions on every scroll.
   const observer = new IntersectionObserver(
     (entries) => {
       const entering = entries.filter((entry) => entry.isIntersecting);
 
-      // Cards that appear together (e.g. one row) land one after another.
       entering.forEach((entry, i) => {
         entry.target.style.setProperty('--delay', `${i * 0.1}s`);
         entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target); // only reveal once
+        observer.unobserve(entry.target);
       });
     },
     {
-      threshold: 0.15, // 15% visible before it triggers
+      threshold: 0.15,
       rootMargin: '0px 0px -40px 0px',
     }
   );

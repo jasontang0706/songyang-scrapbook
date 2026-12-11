@@ -27,7 +27,21 @@ body {
   background-color: var(--bg-color);
   color: var(--text-color);
   font-family: var(--Manrope);
-  overflow-x: hidden; /* the rotated watermark is bigger than the screen */
+  overflow-x: hidden;
+  cursor:
+    url("assets/cursor.png") 16 16,
+    auto;
+  cursor: none;
+}
+
+.cursor-img {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 30px; /* any size you want */
+  pointer-events: none;
+  z-index: 9999;
+  translate: -50% -50%;
 }
 
 h1,
@@ -337,19 +351,18 @@ p {
   height: 220px;
 }
 
-/* Racket: outline sits BEHIND the photo (opposite of the other two) */
 .racket-outline {
-  left: 38.5px;
-  top: 156.4px;
-  width: 222px;
-  height: 322px;
+  left: 0;
+  top: 197.8px;
+  width: 288.1px;
+  height: 302px;
 }
 
 .racket {
-  left: 5.5px;
-  top: 138.4px;
-  width: 304.5px;
-  height: 364.5px;
+  left: -25px;
+  top: 180px;
+  width: 338px;
+  height: 338px;
 }
 
 /* ---------- Smaller screens ---------- */
