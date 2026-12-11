@@ -221,8 +221,8 @@ p {
 }
 
 .hero-blurb s {
-  text-decoration-color: var(--secondary-color);
-  text-decoration-thickness: 3px;
+  text-decoration-color: var(--accent-color);
+  text-decoration-thickness: 8px;
 }
 
 /* Handwritten annotations: positioned by their centre, then rotated */
