@@ -57,3 +57,77 @@ if (typingNormal && typingHighlight) {
 
   setTimeout(typeTextHighlighted, 0);
 }
+
+// =========================================================
+// MOTION: scroll reveals + parallax
+// The little inline script in each page's <head> adds
+// .motion-ready to <html> unless the visitor prefers reduced
+// motion. No class = no motion, and nothing gets hidden.
+// =========================================================
+if (document.documentElement.classList.contains('motion-ready')) {
+  setUpReveals();
+  setUpParallax();
+}
+
+// ---------- Scroll reveal ----------
+// Anything with class="reveal" drops in when it scrolls into view.
+function setUpReveals() {
+  const items = document.querySelectorAll('.reveal');
+
+  // IntersectionObserver tells us when watched elements enter the
+  // viewport, so we never have to check positions on every scroll.
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const entering = entries.filter((entry) => entry.isIntersecting);
+
+      // Cards that appear together (e.g. one row) land one after another.
+      entering.forEach((entry, i) => {
+        entry.target.style.setProperty('--delay', `${i * 0.1}s`);
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target); // only reveal once
+      });
+    },
+    {
+      threshold: 0.15, // 15% visible before it triggers
+      rootMargin: '0px 0px -40px 0px',
+    }
+  );
+
+  items.forEach((item) => observer.observe(item));
+}
+
+// ---------- Parallax ----------
+// data-speed > 0 -> moves slower than the page (feels far away)
+// data-speed < 0 -> moves faster than the page (feels close)
+// Offset = how far you've scrolled × speed, so the hero looks
+// exactly like the Figma at the top of the page.
+function setUpParallax() {
+  const layers = [...document.querySelectorAll('[data-speed]')];
+  if (layers.length === 0) return;
+
+  let ticking = false;
+
+  function update() {
+    const scrolled = window.scrollY;
+    layers.forEach((el) => {
+      const speed = parseFloat(el.dataset.speed) || 0;
+      el.style.setProperty('--py', `${(scrolled * speed).toFixed(1)}px`);
+    });
+    ticking = false;
+  }
+
+  // Scroll fires way more often than the screen repaints;
+  // requestAnimationFrame makes us do the work once per frame.
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    },
+    { passive: true }
+  );
+
+  update();
+}

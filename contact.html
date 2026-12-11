@@ -16,6 +16,12 @@
       rel="stylesheet"
       href="style.css"
     />
+    <!-- Turns motion on before the first paint (skipped if the visitor prefers reduced motion) -->
+    <script>
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("motion-ready");
+      }
+    </script>
     <script
       src="script.js"
       defer
@@ -68,6 +74,7 @@
 
       <form
         id="contact-form"
+        class="reveal"
         action="https://formspree.io/f/meaazjer"
         method="POST"
       >

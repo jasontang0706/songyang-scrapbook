@@ -16,6 +16,12 @@
       rel="stylesheet"
       href="style.css"
     />
+    <!-- Turns motion on before the first paint (skipped if the visitor prefers reduced motion) -->
+    <script>
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("motion-ready");
+      }
+    </script>
     <script
       src="script.js"
       defer
@@ -68,7 +74,7 @@
       <p style="font-size: 22px">These are my projects, be on the lookout for more!</p>
       <section class="board">
         <a
-          class="polaroid polaroid--wide"
+          class="polaroid polaroid--wide reveal"
           href="https://pokeapi.songyangdev.com/"
           style="--tilt: 2deg"
           target="_blank"
@@ -93,7 +99,7 @@
         </a>
 
         <a
-          class="polaroid polaroid--wide"
+          class="polaroid polaroid--wide reveal"
           href="https://latergarden.vercel.app/"
           style="--tilt: -2deg"
           target="_blank"
@@ -118,7 +124,7 @@
         </a>
 
         <a
-          class="polaroid polaroid--wide"
+          class="polaroid polaroid--wide reveal"
           href="https://tripleagentdigitalmedia.com/"
           style="--tilt: -2deg"
           target="_blank"
@@ -143,7 +149,7 @@
         </a>
 
         <article
-          class="polaroid"
+          class="polaroid reveal"
           style="--tilt: -1.5deg"
         >
           <div class="photo">
@@ -169,6 +175,5 @@
       />
       <p class="created-by">Created By Songyang</p>
     </footer>
-    9
   </body>
 </html>
