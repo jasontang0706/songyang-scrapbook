@@ -16,7 +16,6 @@
       rel="stylesheet"
       href="style.css"
     />
-    <!-- Turns motion on before the first paint (skipped if the visitor prefers reduced motion) -->
     <script>
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
         document.documentElement.classList.add("motion-ready");
@@ -125,7 +124,12 @@
             aria-hidden="true"
             >welcome!!</span
           >
-          <p class="hero-welcome">welcome to the website!</p>
+          <p
+            class="hero-welcome"
+            data-hover="欢迎来到我的网站！"
+          >
+            welcome to the website!
+          </p>
 
           <h1>
             hi! i'm

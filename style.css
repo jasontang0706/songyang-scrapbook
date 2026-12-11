@@ -244,6 +244,25 @@ p {
   font-weight: 600;
   font-style: italic;
   color: var(--accent-color);
+  transition: color 0.3s ease;
+}
+
+.hero-welcome::after {
+  content: attr(data-hover);
+  position: absolute;
+  inset: 0;
+  text-align: left;
+  color: var(--accent-color);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.hero-welcome:hover {
+  color: transparent;
+}
+
+.hero-welcome:hover::after {
+  opacity: 1;
 }
 
 .hero-squiggle {
