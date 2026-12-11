@@ -25,7 +25,6 @@ body {
   color: var(--text-color);
   font-family: var(--Manrope);
   overflow-x: hidden;
-  cursor: none;
 }
 
 .cursor-img {
@@ -35,7 +34,7 @@ body {
   width: 30px; /* any size you want */
   pointer-events: none;
   z-index: 9999;
-  translate: -50% -50%;
+  translate: -40% -30%;
 }
 
 h1,
