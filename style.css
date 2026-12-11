@@ -452,7 +452,6 @@ p {
 }
 
 /* ---------- Currently (notebook page) ---------- */
-/* Paste at the bottom of style.css */
 
 .currently {
   padding: 40px 20px 100px;
@@ -462,7 +461,7 @@ p {
   position: relative;
   max-width: 760px;
   margin: 0 auto;
-  padding: 48px 48px 32px 96px; /* extra left room for the margin line */
+  padding: 48px 48px 32px 96px;
   background: var(--text-color);
   color: var(--bg-color);
   border-radius: 2px;
@@ -472,7 +471,6 @@ p {
   transform: rotate(-1deg);
 }
 
-/* Red notebook margin line */
 .currently-page::after {
   content: "";
   position: absolute;
@@ -483,7 +481,6 @@ p {
   background: rgba(233, 140, 147, 0.6);
 }
 
-/* Washi tape, same as the polaroids */
 .currently-page::before {
   content: "";
   position: absolute;
@@ -509,7 +506,6 @@ p {
   padding: 0;
 }
 
-/* Each row sits on a ruled line */
 .currently-list li {
   display: grid;
   grid-template-columns: 130px 1fr;
@@ -562,7 +558,6 @@ p {
   text-decoration-thickness: 3px;
 }
 
-/* Vinyl: centre hole on top, album art as the label, dark ring as the record */
 .np-record {
   flex-shrink: 0;
   width: 48px;
@@ -577,19 +572,6 @@ p {
   box-shadow:
     0 0 0 6px #1d1a2e,
     0 0 0 7px rgba(255, 255, 255, 0.15);
-}
-
-/* Only spins while you're actually listening (and only if motion is OK) */
-@media (prefers-reduced-motion: no-preference) {
-  .now-playing.is-playing .np-record {
-    animation: spin 4s linear infinite;
-  }
-}
-
-@keyframes spin {
-  to {
-    rotate: 360deg;
-  }
 }
 
 /* ---------- Mobile ---------- */
