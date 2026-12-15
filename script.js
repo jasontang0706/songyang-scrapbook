@@ -76,9 +76,7 @@ function setUpParallax() {
   update();
 }
 
-// ==========================================
-// SPOTIFY - RECENTLY PLAYED
-// ==========================================
+// ------------------------- SPOTIFY - RECENTLY PLAYED -------------------------
 
 const SPOTIFY_API =
   'https://spotify-api-omega-seven.vercel.app/api/now-playing';
@@ -119,13 +117,10 @@ async function loadNowPlaying() {
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
     }
-
-    link.classList.remove('is-playing');
   } catch (error) {
     console.warn('Could not load Spotify:', error);
   }
 }
 
-// Load immediately, then refresh every minute.
 loadNowPlaying();
-setInterval(loadNowPlaying, 60_000);
+setInterval(loadNowPlaying, 120_000);
