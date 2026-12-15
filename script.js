@@ -7,12 +7,13 @@ document.querySelectorAll('.nav-social a, .nav-links a').forEach((link) => {
      </svg>`
   );
 });
-
+// Cursor stuff
 const dot = document.querySelector('.cursor-img');
 window.addEventListener('mousemove', (e) => {
   dot.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
 });
 
+// Reveal on scroll
 if (document.documentElement.classList.contains('motion-ready')) {
   setUpReveals();
 }
