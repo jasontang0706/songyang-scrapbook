@@ -40,42 +40,6 @@ function setUpReveals() {
   items.forEach((item) => observer.observe(item));
 }
 
-// ---------- Parallax ----------
-// data-speed > 0 -> moves slower than the page (feels far away)
-// data-speed < 0 -> moves faster than the page (feels close)
-// Offset = how far you've scrolled × speed, so the hero looks
-// exactly like the Figma at the top of the page.
-function setUpParallax() {
-  const layers = [...document.querySelectorAll('[data-speed]')];
-  if (layers.length === 0) return;
-
-  let ticking = false;
-
-  function update() {
-    const scrolled = window.scrollY;
-    layers.forEach((el) => {
-      const speed = parseFloat(el.dataset.speed) || 0;
-      el.style.setProperty('--py', `${(scrolled * speed).toFixed(1)}px`);
-    });
-    ticking = false;
-  }
-
-  // Scroll fires way more often than the screen repaints;
-  // requestAnimationFrame makes us do the work once per frame.
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    },
-    { passive: true }
-  );
-
-  update();
-}
-
 // ------------------------- SPOTIFY - RECENTLY PLAYED -------------------------
 
 const SPOTIFY_API =
