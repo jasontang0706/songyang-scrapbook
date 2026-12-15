@@ -15,7 +15,6 @@ window.addEventListener('mousemove', (e) => {
 
 if (document.documentElement.classList.contains('motion-ready')) {
   setUpReveals();
-  setUpParallax();
 }
 
 function setUpReveals() {
