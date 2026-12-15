@@ -86,4 +86,4 @@ async function loadNowPlaying() {
 }
 
 loadNowPlaying();
-setInterval(loadNowPlaying, 120_000);
+setInterval(loadNowPlaying, 60_000);
