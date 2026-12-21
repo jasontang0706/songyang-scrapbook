@@ -10,9 +10,10 @@ document.body.insertAdjacentHTML(
     </div>
     <nav class="nav-links">
       <a href="/index.html">01 / Home</a>
-      <a href="/projects.html">02 / Projects</a>
-      <a href="/hobbies.html">03 / Hobbies</a>
-      <a href="/contact.html">04 / Contact</a>
+      <a href="">02 / About </a>
+      <a href="/projects.html">03 / Projects</a>
+      <a href="/hobbies.html">04 / Hobbies</a>
+      <a href="/contact.html">05 / Contact</a>
     </nav>
   </header>
 `
