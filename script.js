@@ -1,3 +1,26 @@
+document.body.insertAdjacentHTML(
+  'afterbegin',
+  `
+  <img class="cursor-img" src="/assets/cursor.png" alt="">
+  <header class="top-bar">
+    <div class="nav-social">
+      <a target="_blank" href="https://github.com/jasontang0706">Github</a>
+      <a target="_blank" href="https://www.linkedin.com/in/songyang-tang/">LinkedIn</a>
+      <a target="_blank" href="/assets/Songyang_Resume (Dec 2026).pdf">Resume</a>
+    </div>
+    <nav class="nav-links">
+      <a href="/index.html">01 / Home</a>
+      <a href="/projects.html">02 / Projects</a>
+      <a href="/hobbies.html">03 / Hobbies</a>
+      <a href="/contact.html">04 / Contact</a>
+    </nav>
+  </header>
+`
+);
+
+const page = location.pathname === '/' ? '/index.html' : location.pathname;
+document.querySelector(`.nav-links a[href="${page}"]`)?.classList.add('active');
+
 document.querySelectorAll('.nav-social a, .nav-links a').forEach((link) => {
   link.insertAdjacentHTML(
     'beforeend',
