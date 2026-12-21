@@ -234,7 +234,6 @@ p {
 .hero-squiggle,
 .hero-more {
   position: absolute;
-  margin: 0;
   white-space: nowrap;
   line-height: normal;
   transform: translate(-50%, -50%) rotate(-10deg);
@@ -646,14 +645,12 @@ p {
 }
 
 .caption-title {
-  margin: 0px;
   font-size: 28px;
   font-weight: 400;
   line-height: normal;
 }
 
 .caption-note {
-  margin: 0;
   padding-top: 4px;
   font-family: "Caveat", cursive;
   font-size: 24px;
@@ -665,7 +662,6 @@ p {
 
 .print-category,
 .print-date {
-  margin: 0;
   font-weight: 700;
   line-height: normal;
   white-space: nowrap;
