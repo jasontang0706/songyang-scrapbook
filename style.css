@@ -722,6 +722,80 @@ p {
   }
 }
 
+/* ---------- Page Headers ---------- */
+.page-heading {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-family: var(--Manrope);
+  font-size: 64px;
+  font-weight: 500;
+  margin-bottom: 40px;
+}
+
+.gallery-page:has(> .board) > :is(h1, p) {
+  max-width: 1420px;
+  margin-inline: auto;
+  padding-inline: 40px;
+}
+
+.gallery-page:has(#contact-form) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h2 {
+  margin: 36px 0 8px;
+  font:
+    600 34px "Caveat",
+    cursive;
+  color: var(--accent-color);
+}
+
+/* ---------- About page ---------- */
+.about {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px 60px;
+}
+
+.about ul {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 20px;
+  line-height: 2.4;
+}
+.about li::marker {
+  color: var(--secondary-color);
+}
+.about time {
+  float: right;
+  font-size: 14px;
+  color: #b9b2d0;
+}
+.chip {
+  display: inline-block;
+  padding: 0 12px;
+  line-height: 1.8;
+  border-radius: 4px;
+  background: var(--text-color);
+  color: var(--bg-color);
+  font-weight: 700;
+  text-decoration: none;
+  rotate: -1deg;
+}
+a.chip:hover {
+  background: var(--secondary-color);
+}
+@media (max-width: 700px) {
+  .about time {
+    float: none;
+    display: block;
+    line-height: 1;
+  }
+}
+
 /* ---------- Project detail pages ---------- */
 .project {
   max-width: 760px;
@@ -733,11 +807,6 @@ p {
 
 .project a {
   color: var(--secondary-color);
-}
-
-.project .page-heading {
-  margin: 24px 0 8px;
-  line-height: 1.15;
 }
 
 .project-sub {
@@ -768,13 +837,6 @@ p {
 
 .gallery-page {
   padding: 0 40px;
-}
-
-.page-heading {
-  font-family: var(--Manrope);
-  font-size: 64px;
-  font-weight: 500;
-  margin-bottom: 40px;
 }
 
 /* ---------- Contact Page --------- */
@@ -837,7 +899,6 @@ p {
   resize: vertical;
 }
 
-/* Submit button */
 .contact-button {
   display: flex;
   justify-content: center;
