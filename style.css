@@ -415,6 +415,7 @@ p {
 }
 #currently-heading {
   font-family: "Caveat", cursive;
+  color: var(--bg-color);
 }
 
 .currently-page {
@@ -881,7 +882,6 @@ a.chip:hover {
   padding: 14px 18px;
 
   border: 2px solid var(--bg-color);
-  border-radius: 12px;
   background-color: #fff;
   color: var(--bg-color);
 
@@ -908,9 +908,8 @@ a.chip:hover {
   padding: 14px 36px;
   background-color: var(--bg-color);
   color: var(--text-color);
-
+  margin-top: 1rem;
   border: none;
-  border-radius: 999px;
   font-family: var(--Manrope);
   font-size: 18px;
   font-weight: 700;
