@@ -4,9 +4,10 @@ document.body.insertAdjacentHTML(
   <img class="cursor-img" src="/assets/cursor.png" alt="">
   <header class="top-bar">
     <div class="nav-social">
-      <a target="_blank" href="https://github.com/jasontang0706">Github</a>
-      <a target="_blank" href="https://www.linkedin.com/in/songyang-tang/">LinkedIn</a>
-      <a target="_blank" href="/assets/Songyang_Resume (Dec 2026).pdf">Resume</a>
+      <a target="_blank" href="https://github.com/jasontang0706">github</a>
+      <a target="_blank" href="https://www.linkedin.com/in/songyang-tang/">linkedin</a>
+      <a target="_blank" href="/assets/Songyang_Resume (Dec 2026).pdf">resume</a>
+      <a target="_blank" href="https://devpost.com/jasontang0706">devpost</a>
     </div>
     <nav class="nav-links">
       <a href="/index.html">01 / Home</a>
