@@ -1020,3 +1020,18 @@ a.chip:hover {
     scale: 1;
   }
 }
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-new(root) {
+  animation: 300ms ease-out both slide-in;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
