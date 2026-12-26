@@ -1,4 +1,3 @@
-// Signature intro: draws assets/signature-intro.svg, then fades into the page.
 (async () => {
   // Play once per tab; skip for people who turn motion off.
   if (sessionStorage.getItem('introSeen')) return;
@@ -29,11 +28,21 @@
 
     // The file lists the strokes in the order a pen would make them.
     let delay = 100;
-    const drawing = [...svg.querySelectorAll('path')].map((path) => {
+    const drawing = [...svg.querySelectorAll('path')].map((path, i, all) => {
       const length = path.getTotalLength();
       // long strokes are quicker per pixel than short, careful ones
-      const duration = 7 * Math.pow(length, 0.75);
+      const duration = 9 * Math.pow(length, 0.75);
       delay += Number(path.dataset.pause) * 0.65; // pen lifting
+      // eye first, then the beak (the last stroke)
+      if (i === all.length - 1) {
+        dots.forEach((dot) =>
+          dot.animate([{ opacity: 1 }, { opacity: 1 }], {
+            duration: 1,
+            delay: delay - 150,
+            fill: 'forwards',
+          })
+        );
+      }
       path.style.strokeDasharray = `${length} ${length}`;
       path.style.visibility = 'hidden';
       const animation = path.animate(
@@ -49,9 +58,8 @@
     });
 
     await Promise.all(drawing);
-    dots.forEach((dot) => (dot.style.opacity = 1));
     setTimeout(close, 350);
   } catch {
-    close(); // never leave visitors stuck on the overlay
+    close();
   }
 })();
